@@ -3,6 +3,6 @@
 The repository root contains both `code/` and `data/`. Scripts resolve that
 root as two directories above `code/scripts/`.
 
-`data/cohorts` holds the locked evaluation subsets. The two 300-triplet
-cohorts must not be merged. Main Figures 3–5 are assembled by
-`render_nature_selected_figures_20260907.py`.
+`data/cohorts` holds the locked evaluation subsets. Keep the two 300-triplet
+cohorts separate. To run the [archived figure renderer](scripts/render_benchmark_figures.py),
+supply the additional input `data/reported_stats/figure34_render_stats_v1.json`.

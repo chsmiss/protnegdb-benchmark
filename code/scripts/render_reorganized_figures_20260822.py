@@ -21,7 +21,7 @@ from matplotlib.ticker import PercentFormatter
 
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_OUT = ROOT / "deliverables/manuscript_revision_20260822/figures"
+DEFAULT_OUT = ROOT / "archived-benchmark-figures"
 
 COL = {
     "ink": "#17212B",
@@ -127,7 +127,7 @@ def figure3(outdir: Path) -> dict:
         sep="\t",
     )
     missing = read_json(
-        ROOT / "data/interim/manuscript_missing_numbers_v1/manuscript_missing_numbers_v1.json"
+        ROOT / "data/interim/figure_summary_v1/metrics.json"
     )["figure3_final_layer_probes"]
     locked = read_json(
         ROOT / "data/interim/af3_partner_ranking_v1/locked300_all_models_v1/summary_v1.json"
@@ -399,7 +399,7 @@ def figure4(outdir: Path) -> dict:
 def figure5(outdir: Path) -> dict:
     """Independent contemporary validation and cross-model semantic regimes."""
     a6 = read_json(ROOT / "data/interim/figure6_protneg_assay_v1/figure6_analysis_v1.json")
-    missing = read_json(ROOT / "data/interim/manuscript_missing_numbers_v1/manuscript_missing_numbers_v1.json")
+    missing = read_json(ROOT / "data/interim/figure_summary_v1/metrics.json")
     cross3 = read_json(ROOT / "data/interim/revision_v2_matching_fig5/cross_model_semantic_gap_v2.json")
     values = pd.read_csv(ROOT / "data/interim/figure6_protneg_assay_v1/figure6_plot_values_v1.tsv", sep="\t")
     harmonized = pd.read_csv(

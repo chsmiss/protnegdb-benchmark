@@ -1,4 +1,4 @@
-"""Recompute the Patterns benchmark from its frozen scores and evaluation splits."""
+"""Recompute the ProtNegDB benchmark from saved scores and evaluation splits."""
 
 import argparse
 from pathlib import Path
@@ -170,7 +170,7 @@ def nominations(data):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=Path(__file__).resolve().parent / "data")
-    parser.add_argument("--output", type=Path, default=Path("patterns-results"))
+    parser.add_argument("--output", type=Path, default=Path("benchmark-results"))
     args = parser.parse_args()
     data = args.data
     observations = read(data / "assay_observations.tsv.gz")

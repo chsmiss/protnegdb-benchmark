@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the ProtNegDB manuscript and this versioned benchmark package."
+message: "Please cite the version of the ProtNegDB Benchmark you used."
 title: "ProtNegDB Benchmark"
 type: dataset
 version: "1.0.0"

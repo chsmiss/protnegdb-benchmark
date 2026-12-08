@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""Render the selected Nature main-figure panels with a compact 2x2 layout.
+"""Render selected benchmark panels with a compact 2x2 layout.
 
-This renderer reuses the locked local ledgers and the plotting helpers from
-render_reorganized_figures_20260822.py, but keeps only the panels requested for
-the Nature submission: Figure 3 old a,c,d,f -> new a,b,c,d; Figure 4 old
-b,c,d,e -> new a,b,c,d.
+Use the archived analysis tables and plotting helpers from
+render_reorganized_figures_20260822.py.
 """
 
 from __future__ import annotations
@@ -27,7 +25,7 @@ ADOBE_EDITABLE_TEXT = False
 def render_figure3(outdir: Path) -> None:
     plm = pd.read_csv(ROOT / "data/interim/plminteract_layerwise_probes_v1/layerwise_probes_metrics_v1.tsv", sep="\t")
     mint = pd.read_csv(ROOT / "data/interim/mint_layerwise_probes_v1/layerwise_probes_metrics_v1.tsv", sep="\t")
-    missing = rr.read_json(ROOT / "data/interim/manuscript_missing_numbers_v1/manuscript_missing_numbers_v1.json")["figure3_final_layer_probes"]
+    missing = rr.read_json(ROOT / "data/interim/figure_summary_v1/metrics.json")["figure3_final_layer_probes"]
     locked = rr.read_json(ROOT / "data/interim/af3_partner_ranking_v1/locked300_all_models_v1/summary_v1.json")["all_model_complete"]
     trip = pd.read_csv(ROOT / "data/interim/af3_partner_ranking_v1/locked300_all_models_v1/triplet_scores_v1.tsv", sep="\t")
 
@@ -105,7 +103,7 @@ def render_figure4(outdir: Path) -> None:
 def render_figure5(outdir: Path) -> None:
     """Reference-style Figure 5: replication, ordering and support ranking."""
     a6 = rr.read_json(ROOT / "data/interim/figure6_protneg_assay_v1/figure6_analysis_v1.json")
-    missing = rr.read_json(ROOT / "data/interim/manuscript_missing_numbers_v1/manuscript_missing_numbers_v1.json")
+    missing = rr.read_json(ROOT / "data/interim/figure_summary_v1/metrics.json")
     cross3 = rr.read_json(ROOT / "data/interim/revision_v2_matching_fig5/cross_model_semantic_gap_v2.json")
     values = pd.read_csv(ROOT / "data/interim/figure6_protneg_assay_v1/figure6_plot_values_v1.tsv", sep="\t")
     harmonized = pd.read_csv(ROOT / "data/interim/revision_v2_semantic_robustness/harmonized_negative_manifest_v2.tsv", sep="\t")
@@ -148,7 +146,7 @@ def render_figure5(outdir: Path) -> None:
 def main() -> None:
     global ADOBE_EDITABLE_TEXT
     p=argparse.ArgumentParser()
-    p.add_argument("--output-dir",type=Path,default=ROOT/"deliverables/nature_submission_20260823/figures/regenerated")
+    p.add_argument("--output-dir",type=Path,default=ROOT/"benchmark-figures")
     p.add_argument(
         "--adobe-editable-text",
         action="store_true",
