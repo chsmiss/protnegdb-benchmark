@@ -21,6 +21,6 @@ See the [analysis guide](reproduction/README.md) for figure and table mappings, 
 
 [code/](code/README.md), [data/](data/) and the root requirements file preserve earlier experiments. Their cohort sizes, figure numbers and random references can differ from the current analysis. Use the inputs in `reproduction/data/` together.
 
-## Citation and terms
+## Contact and terms
 
-See [CITATION.cff](CITATION.cff). Contact Dongyu Zhao, Peking University. Code is released under the [MIT License](LICENSE). Source-derived data remain subject to the terms of their respective providers, including PDB, UniProt, Negatome, IntAct, STRING and the model authors.
+Contact Dongyu Zhao, Peking University. Code is released under the [MIT License](LICENSE). Source-derived data remain subject to the terms of their respective providers, including PDB, UniProt, Negatome, IntAct, STRING and the model authors.
