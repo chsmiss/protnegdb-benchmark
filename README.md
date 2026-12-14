@@ -1,64 +1,26 @@
 # ProtNegDB Benchmark
 
-Evaluation cohorts, model scores, figure source data and analysis code for ProtNegDB.
+Evaluation data and code for *Benchmarking protein–protein interaction predictors for direct physical contacts and assay-specific associations using ProtNegDB*.
 
-Run the [benchmark reproduction](reproduction/) to recompute metrics from saved scores and evaluation splits.
+Start with [reproduction/](reproduction/) for the current analysis. It runs on CPU from saved scores, labels, reference-match flags and grouped splits. The [ProtNegDB database](http://protnegdb.bjmu.edu.cn/) hosts the full evidence catalogs.
 
-The complete negative-interaction resource is available at [http://protnegdb.bjmu.edu.cn/](http://protnegdb.bjmu.edu.cn/). Model checkpoints, source databases and GPU runtimes are not included.
-
-## Benchmark archive
-
-```text
-code/scripts/     analysis and rendering programs
-data/cohorts/     locked evaluation subsets
-data/interim/     scores, splits and intermediate tables
-data/source_data/ figure source tables
+```sh
+python -m pip install -r reproduction/requirements.txt
+python reproduction/benchmark.py --output benchmark-results
 ```
 
-Scripts treat the repository root as two directories above `code/scripts/`.
+## What the benchmark measures
 
-The two 300-triplet files (`multimodel_300_256anchors.tsv` and `same_anchor_300_266anchors.tsv`) are independent cohorts and must not be merged.
+- **Structural contact.** For the same anchor A, does the predictor rank contacting partner D above noncontacting partner C in the same assembly? The structural analysis uses 1,348 eligible comparisons. Binary discrimination uses a separate pair–assembly test set.
+- **Assay-specific association.** Of 1,118 initial same-anchor comparisons, 762 remain after excluding exact matches to two training references. An experimental negative means non-detection under the reported conditions.
+- **Candidate selection.** Compare fixed decision thresholds with a budget of one to five Dprs per DIP on 190 published SPR measurements. The comparison is retrospective.
 
-Triplet notation: **A** is the shared anchor, **D** is a direct assembly contact of A, and **C** is a coordinate-QC noncontact in the same biological assembly.
+See the [analysis guide](reproduction/README.md) for figure and table mappings, the [model manifest](reproduction/data/model_manifest.tsv) for file checksums, and [SHA256SUMS](SHA256SUMS) for repository integrity.
 
-## Evaluation cohorts
+## Earlier analyses
 
-Row counts exclude the header.
+[code/](code/README.md), [data/](data/) and the root requirements file preserve earlier experiments. Their cohort sizes, figure numbers and random references can differ from the current analysis. Use the inputs in `reproduction/data/` together.
 
-| File | Rows |
-|---|---:|
-| `structural_core_3365_triplets.tsv` | 3,365 |
-| `structural_core_3051_noncontacts.tsv` | 3,051 |
-| `structural_repeated_ranking.tsv` | 2,329 |
-| `structural_repeated_1894_noncontacts.tsv` | 1,894 |
-| `clean_structural_2480.tsv` | 2,480 |
-| `multimodel_300_256anchors.tsv` | 300 |
-| `same_anchor_300_266anchors.tsv` | 300 |
-| `split50_train_eligible.tsv` | 1,865 |
-| `split50_family_unseen.tsv` | 540 |
-| `split50_protein_unseen_family_seen.tsv` | 101 |
-| `split50_train_ineligible_unpermuted.tsv` | 259 |
-| `split50_dropped_mixed_family.tsv` | 277 |
-| `split50_dropped_mixed_protein.tsv` | 273 |
-| `split50_dropped_pdb_overlap.tsv` | 50 |
-| `negatome_reconstituted_direct.tsv` | 298 |
-| `negatome_cell_binary_proximity.tsv` | 145 |
-| `negatome_co_complex_association.tsv` | 119 |
-| `negatome_other_or_unresolved.tsv` | 22 |
-| `protnegdb_direct_104.tsv` | 104 |
-| `supportive_ranking_192.tsv` | 192 |
-| `verified_same_assembly_555.tsv` | 555 |
+## Citation and terms
 
-Negative labels are not interchangeable: experimental non-binding, cellular/proximity evidence, co-complex evidence, assembly noncontact and random pairing are distinct claims.
-
-See the [archived analysis scripts](code/README.md), [analysis dependencies](requirements.txt) and [file checksums](SHA256SUMS).
-
-## Citation
-
-Cheng, H., Sun, C., Ye, C. & Zhao, D. ProtNegDB Benchmark. https://github.com/chsmiss/protnegdb-benchmark
-
-See [`CITATION.cff`](CITATION.cff). Correspondence: Dongyu Zhao, Peking University.
-
-## License
-
-Code is released under the MIT License. Redistributed fields may inherit upstream terms from PDB, UniProt, Negatome, IntAct, STRING and the original model publications.
+See [CITATION.cff](CITATION.cff). Contact Dongyu Zhao, Peking University. Code is released under the [MIT License](LICENSE). Source-derived data remain subject to the terms of their respective providers, including PDB, UniProt, Negatome, IntAct, STRING and the model authors.

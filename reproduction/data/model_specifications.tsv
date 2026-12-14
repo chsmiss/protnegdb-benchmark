@@ -8,6 +8,6 @@ Topsy-Turvy	Sequence pair classifier	Released human Topsy-Turvy v1 weights	Full 
 MINT	Sequence pair classifier	mint.ckpt encoder and bernett_mlp.pth head	512-residue crops with reciprocal orders averaged within seeds 13, 29, 47, 71, 97.	Interaction probability averaged over seeds
 SPRINT	Sequence similarity baseline	Official OpenMP implementation with default PAM120	Mapped positive human training interactions from the D-SCRIPT benchmark used for HSP matching.	Unbounded interaction score
 PPLM-PPI	Sequence pair classifier	pplm_t33_650M.pt and ppi_models.pkl	Full-sequence inputs with per-layer exact attention pooling in the profiled run.	Interaction score from the released PPI heads
-RAPPPID	Sequence pair classifier	Released red-dreamy checkpoint	Full sequences with dynamic token length. Resource panel scores were reused.	Interaction probability
+RAPPPID	Sequence pair classifier	Released red-dreamy checkpoint	Full sequences, dynamic tokens. Reuse monomer embeddings and score both orders on CPU.	Interaction probability
 TUnA	Sequence pair classifier	Released Bernett-split weights	Full-sequence inputs with dynamic lengths.	Interaction probability
 PPLM-Contact	Residue-contact predictor	pplm_t33_650M.pt and pplm_contact_models.pkl	Monomer structures and paired and monomer alignments. At most 1,023 residues total.	Mean of top min(L1, L2) entries after averaging 5 heads and both heterodimer orders
